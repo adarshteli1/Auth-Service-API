@@ -1,25 +1,41 @@
-name: Calculator CI
+
+name: AUTHENTICATION_API CI
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
-      - name: Install GO
+
+      - name: Install Go
         uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+
+      - name: Check Formatting
+        run: test -z "$(gofmt -l .)"
+
+      - name: Verify Dependencies
+        run: go mod verify
+
       - name: Build
         run: go build ./...
-      - name: Verify Dependencies
-        run: go mod verify 
-      - name: Run go vet
+
+      - name: Run Go Vet
         run: go vet ./...
-      - name: Run go Static Check
+
+      - name: Run Staticcheck
         run: go run honnef.co/go/tools/cmd/staticcheck@latest ./...
-      - name: Run Test
+
+      - name: Run Tests
         run: go test -race ./...
