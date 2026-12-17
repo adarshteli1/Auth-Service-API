@@ -1,6 +1,7 @@
 package main
 
 import (
+	"AUTHENTICATION_API/internal/auth"
 	"AUTHENTICATION_API/internal/models"
 	"AUTHENTICATION_API/internal/repository"
 	"errors"
@@ -19,11 +20,17 @@ func (app *application) loginHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	ctx := r.Context()
-	if err := app.service.Login(ctx, payload.Email, payload.Password); err != nil {
-		app.internalServerErr(w, r, err)
+	token, err := app.service.Login(ctx, payload.Email, payload.Password)
+	if err != nil {
+		switch {
+		case errors.Is(err, auth.ErrInvalidPassword):
+			app.unauthorized(w, r, err)
+		default:
+			app.internalServerErr(w, r, err)
+		}
 		return
 	}
-	if err := jsonResponse(w, http.StatusCreated, "Logged in"); err != nil {
+	if err := jsonResponse(w, http.StatusOK, token); err != nil {
 		app.internalServerErr(w, r, err)
 		return
 	}
@@ -43,7 +50,8 @@ func (app *application) signupHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	ctx := r.Context()
-	if err := app.service.Signup(ctx, payload.Username, payload.Email, payload.Password); err != nil {
+	token, err := app.service.Signup(ctx, payload.Username, payload.Email, payload.Password)
+	if err != nil {
 		switch {
 		case errors.Is(err, repository.ErrDuplicateEmail):
 			app.duplicateEmail(w, r, err)
@@ -52,7 +60,7 @@ func (app *application) signupHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if err := jsonResponse(w, http.StatusCreated, nil); err != nil {
+	if err := jsonResponse(w, http.StatusCreated, token); err != nil {
 		app.internalServerErr(w, r, err)
 		return
 	}

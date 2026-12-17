@@ -20,3 +20,7 @@ func (app *application) notfound(w http.ResponseWriter, r *http.Request, err err
 	app.logger.Errorw("not found", "method", r.Method, "path", r.URL.Path, "err", err.Error())
 	jsonResponse(w, http.StatusNotFound, "not found")
 }
+func (app *application) unauthorized(w http.ResponseWriter, r *http.Request, err error) {
+	app.logger.Errorw("unauthorized", "method", r.Method, "path", r.URL.Path, "err", err.Error())
+	jsonResponse(w, http.StatusUnauthorized, "unauthorized")
+}

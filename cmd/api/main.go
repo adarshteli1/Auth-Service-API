@@ -1,6 +1,7 @@
 package main
 
 import (
+	"AUTHENTICATION_API/internal/auth"
 	"AUTHENTICATION_API/internal/repository"
 	"AUTHENTICATION_API/internal/service"
 	store "AUTHENTICATION_API/internal/storage"
@@ -42,8 +43,15 @@ func main() {
 	//repository
 	userrepository := repository.NewUserRepository(mongostore)
 
+	//auth
+	secret := os.Getenv("JWT_SECRET")
+
+	Authenticator := auth.Authenticator{
+		Secret: secret,
+	}
+
 	//service
-	userservice := service.NewUserService(userrepository)
+	userservice := service.NewUserService(userrepository, Authenticator)
 
 	//application
 	app := &application{
@@ -52,6 +60,7 @@ func main() {
 		service:   userservice,
 		storage:   mongostore,
 		repsitory: userrepository,
+		auth:      Authenticator,
 	}
 
 	mux := app.mount()

@@ -5,7 +5,6 @@ import (
 	"AUTHENTICATION_API/internal/storage"
 	"context"
 	"errors"
-	"fmt"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
@@ -40,8 +39,6 @@ func (u *UserRepository) Signup(ctx context.Context, user *models.UserModel) err
 	if count > 0 {
 		return ErrDuplicateEmail
 	}
-	fmt.Println("Email:", user.Email)
-	fmt.Println("Existing users:", count)
 
 	_, err = u.storage.Users().InsertOne(ctx, user)
 	if err != nil {

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"AUTHENTICATION_API/internal/auth"
 	"AUTHENTICATION_API/internal/repository"
 	"AUTHENTICATION_API/internal/service"
 	"AUTHENTICATION_API/internal/storage"
@@ -16,6 +17,7 @@ type application struct {
 	storage   *storage.MongoStore
 	service   service.UserService
 	repsitory repository.UserRepository
+	auth      auth.Authenticator
 }
 
 type config struct {

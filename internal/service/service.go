@@ -10,43 +10,53 @@ import (
 
 type UserService struct {
 	repository repository.UserRepository
+	auth       auth.Authenticator
 }
 
-func NewUserService(userRepository repository.UserRepository) UserService {
+func NewUserService(userRepository repository.UserRepository, authenticator auth.Authenticator) UserService {
 	return UserService{
 		repository: userRepository,
+		auth:       authenticator,
 	}
 }
 
-func (m *UserService) Login(ctx context.Context, Email, password string) error {
+func (m *UserService) Login(ctx context.Context, Email, password string) (string, error) {
 	user, err := m.repository.GetUserByEmail(ctx, Email)
 	if err != nil {
-		return err
+		return "", err
 	}
-	if err := auth.ValidatePassword(password, user.Password); err != nil {
-		return err
+	if err := m.auth.ValidatePassword(password, user.Password); err != nil {
+		return "", err
 	}
-	return nil
+	token, err := m.auth.GenerateToken(user)
+	if err != nil {
+		return "", err
+	}
+	return token, nil
 }
 
-func (m *UserService) Signup(ctx context.Context, username, email, password string) error {
+func (m *UserService) Signup(ctx context.Context, username, email, password string) (string, error) {
 
-	hashedPass, err := auth.Set(password)
+	hashedPass, err := m.auth.GeneratePassword(password)
 	if err != nil {
-		return err
+		return "", err
 	}
-	user := &models.UserModel{
+	user := models.UserModel{
 		Username:  username,
 		Email:     email,
 		Password:  hashedPass,
 		CreatedAt: time.Now().UTC(),
 	}
 
-	if err := m.repository.Signup(ctx, user); err != nil {
-		return err
+	if err := m.repository.Signup(ctx, &user); err != nil {
+		return "", err
+	}
+	token, err := m.auth.GenerateToken(user)
+	if err != nil {
+		return "", err
 	}
 
-	return nil
+	return token, nil
 }
 func (m *UserService) GetUsers(ctx context.Context) ([]models.UserModel, error) {
 
