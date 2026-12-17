@@ -1,14 +1,19 @@
 package main
 
 import (
+	store "AUTHENTICATION_API/internal/storage"
 	"net/http"
 
 	"github.com/go-chi/chi"
+	"go.uber.org/zap"
 )
 
 type application struct {
-	config config
+	config  config
+	logger  *zap.SugaredLogger
+	storage *store.MongoStore
 }
+
 type config struct {
 	addr string
 }
@@ -18,6 +23,9 @@ func (app *application) mount() http.Handler {
 
 	//Public Routes
 	router.Route("/user", func(r chi.Router) {
+		r.Get("/verion", func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(200)
+		})
 		r.Post("/login", app.loginHandler)
 		r.Post("/signup", app.signupHandler)
 	})
@@ -35,6 +43,7 @@ func (app *application) run(mux http.Handler) error {
 		Addr:    app.config.addr,
 		Handler: mux,
 	}
+	app.logger.Info("Server has started")
 	if err := srv.ListenAndServe(); err != nil {
 		return err
 	}
