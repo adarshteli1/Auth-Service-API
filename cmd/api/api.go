@@ -1,7 +1,9 @@
 package main
 
 import (
-	store "AUTHENTICATION_API/internal/storage"
+	"AUTHENTICATION_API/internal/repository"
+	"AUTHENTICATION_API/internal/service"
+	"AUTHENTICATION_API/internal/storage"
 	"net/http"
 
 	"github.com/go-chi/chi"
@@ -9,9 +11,11 @@ import (
 )
 
 type application struct {
-	config  config
-	logger  *zap.SugaredLogger
-	storage *store.MongoStore
+	config    config
+	logger    *zap.SugaredLogger
+	storage   *storage.MongoStore
+	service   service.UserService
+	repsitory repository.UserRepository
 }
 
 type config struct {

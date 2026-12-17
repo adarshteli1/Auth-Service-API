@@ -2,8 +2,14 @@ package main
 
 import (
 	"AUTHENTICATION_API/internal/models"
+	"AUTHENTICATION_API/internal/repository"
+	"errors"
 	"net/http"
+
+	"github.com/go-playground/validator/v10"
 )
+
+var validate = validator.New()
 
 func (app *application) loginHandler(w http.ResponseWriter, r *http.Request) {
 	var payload models.Login
@@ -11,7 +17,7 @@ func (app *application) loginHandler(w http.ResponseWriter, r *http.Request) {
 		app.badrequestErr(w, r, err)
 		return
 	}
-	if err := app.storage.Login(payload.Email, payload.Password); err != nil {
+	if err := app.service.Login(payload.Email, payload.Password); err != nil {
 		app.internalServerErr(w, r, err)
 		return
 	}
@@ -28,8 +34,20 @@ func (app *application) signupHandler(w http.ResponseWriter, r *http.Request) {
 		app.badrequestErr(w, r, err)
 		return
 	}
-	if err := app.storage.Signup(payload.Username, payload.Email, payload.Password); err != nil {
-		app.internalServerErr(w, r, err)
+
+	if err := validate.Struct(&payload); err != nil {
+		app.badrequestErr(w, r, err)
+		return
+	}
+
+	ctx := r.Context()
+	if err := app.service.Signup(ctx, payload.Username, payload.Email, payload.Password); err != nil {
+		switch {
+		case errors.Is(err, repository.DuplicateEmail):
+			app.duplicateEmail(w, r, err)
+		default:
+			app.internalServerErr(w, r, err)
+		}
 		return
 	}
 	if err := jsonResponse(w, http.StatusCreated, nil); err != nil {

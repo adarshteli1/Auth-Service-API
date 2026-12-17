@@ -1,6 +1,8 @@
 package main
 
 import (
+	"AUTHENTICATION_API/internal/repository"
+	"AUTHENTICATION_API/internal/service"
 	store "AUTHENTICATION_API/internal/storage"
 	"os"
 
@@ -26,19 +28,30 @@ func main() {
 	}
 
 	//storage
+
 	mongoURI := os.Getenv("mongo_uri")
+
 	db, err := store.Connect(mongoURI)
 	if err != nil {
-		logger.Info("Error Connecting to DB:", err)
+		logger.Fatal("Error Connecting to DB:", err)
 	}
+
 	logger.Info("Connected to Database")
 	mongostore := store.NewMongoD(db)
 
+	//repository
+	userrepository := repository.NewUserRepository(mongostore)
+
+	//service
+	userservice := service.NewUserService(userrepository)
+
 	//application
 	app := &application{
-		config:  cfg,
-		logger:  logger,
-		storage: mongostore,
+		config:    cfg,
+		logger:    logger,
+		service:   userservice,
+		storage:   mongostore,
+		repsitory: userrepository,
 	}
 
 	mux := app.mount()

@@ -1,0 +1,64 @@
+package repository
+
+import (
+	"AUTHENTICATION_API/internal/models"
+	"AUTHENTICATION_API/internal/storage"
+	"context"
+	"errors"
+	"fmt"
+	"time"
+
+	"go.mongodb.org/mongo-driver/bson"
+)
+
+var (
+	DuplicateEmail       = errors.New("Email already exists")
+	QueryTimeOutDuration = time.Second * 5
+)
+
+type UserRepository struct {
+	storage *storage.MongoStore
+}
+
+func NewUserRepository(userRepository *storage.MongoStore) UserRepository {
+	return UserRepository{
+		storage: userRepository,
+	}
+}
+
+func (u *UserRepository) Login(ctx context.Context, user *models.UserModel) error {
+	return nil
+}
+
+func (u *UserRepository) Signup(ctx context.Context, user *models.UserModel) error {
+
+	ctx, cancel := context.WithTimeout(ctx, QueryTimeOutDuration)
+	defer cancel()
+
+	filter := bson.M{"email": user.Email}
+	count, err := u.storage.Users().CountDocuments(ctx, filter)
+	if err != nil {
+		return err
+	}
+	if count > 0 {
+		return DuplicateEmail
+	}
+	fmt.Println("Email:", user.Email)
+	fmt.Println("Existing users:", count)
+
+	_, err = u.storage.Users().InsertOne(ctx, user)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UserRepository) GetUsers(ctx context.Context, user *models.UserModel) error {
+	return nil
+
+}
+
+func (u *UserRepository) GetUserById(ctx context.Context, user *models.UserModel) error {
+	return nil
+
+}

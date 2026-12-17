@@ -7,15 +7,23 @@
 # You can add other services your application may depend on here, such as a
 # database or a cache. For examples, see the Awesome Compose repository:
 # https://github.com/docker/awesome-compose
+
 services:
   server:
     build:
       context: .
-      target: final
+      target: development
     ports:
-      - 8000:8000
+      - "8000:8000"
     env_file:
       - .env
+    volumes:
+      - .:/app
+      - go_mod_cache:/go/pkg/mod
+      - go_build_cache:/root/.cache/go-build
+    depends_on:
+      - mongo
+
   mongo:
     image: mongo:7
     container_name: auth-mongodb
@@ -41,6 +49,8 @@ services:
 
 volumes:
   mongo_data:
+  go_mod_cache:
+  go_build_cache:
 
 # The commented out section below is an example of how to define a PostgreSQL
 # database that your application can use. `depends_on` tells Docker Compose to
