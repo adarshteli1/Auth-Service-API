@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.0.0...v1.1.0) (2026-12-17)
+
+
+### Features
+
+* add air-live reload ([ca0b9c8](https://github.com/adarshteli1/Auth-Service-API/commit/ca0b9c816ea7d957af2e0a508c9f63d7bbb0db25))
+* **auth:** implement user signup functionality ([32ce61c](https://github.com/adarshteli1/Auth-Service-API/commit/32ce61c2e0d8467d5b810409d4c5aa5c5da8c5c3))
+
+
+### Bug Fixes
+
+* resolve staticcheck lint errors ([7f23525](https://github.com/adarshteli1/Auth-Service-API/commit/7f235259168f0862ac2e047bea22f34c2b5606f3))
+
 ## 1.0.0 (2026-12-17)
 
 
