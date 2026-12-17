@@ -1,6 +1,7 @@
 package service
 
 import (
+	"AUTHENTICATION_API/internal/auth"
 	"AUTHENTICATION_API/internal/models"
 	"AUTHENTICATION_API/internal/repository"
 	"context"
@@ -17,20 +18,30 @@ func NewUserService(userRepository repository.UserRepository) UserService {
 	}
 }
 
-func (m *UserService) Login(username, password string) error {
-
+func (m *UserService) Login(ctx context.Context, Email, password string) error {
+	user, err := m.repository.GetUserByEmail(ctx, Email)
+	if err != nil {
+		return err
+	}
+	if err := auth.ValidatePassword(password, user.Password); err != nil {
+		return err
+	}
 	return nil
 }
 
 func (m *UserService) Signup(ctx context.Context, username, email, password string) error {
+
+	hashedPass, err := auth.Set(password)
+	if err != nil {
+		return err
+	}
 	user := &models.UserModel{
 		Username:  username,
 		Email:     email,
+		Password:  hashedPass,
 		CreatedAt: time.Now().UTC(),
 	}
-	if err := user.Password.Set(password); err != nil {
-		return err
-	}
+
 	if err := m.repository.Signup(ctx, user); err != nil {
 		return err
 	}

@@ -62,3 +62,14 @@ func (u *UserRepository) GetUserById(ctx context.Context, user *models.UserModel
 	return nil
 
 }
+
+func (u *UserRepository) GetUserByEmail(ctx context.Context, email string) (models.UserModel, error) {
+	var user models.UserModel
+	filter := bson.M{"email": email}
+	ctx, cancel := context.WithTimeout(ctx, QueryTimeOutDuration)
+	defer cancel()
+	if err := u.storage.Users().FindOne(ctx, filter).Decode(&user); err != nil {
+		return user, err
+	}
+	return user, nil
+}

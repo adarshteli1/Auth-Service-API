@@ -17,11 +17,12 @@ func (app *application) loginHandler(w http.ResponseWriter, r *http.Request) {
 		app.badrequestErr(w, r, err)
 		return
 	}
-	if err := app.service.Login(payload.Email, payload.Password); err != nil {
+	ctx := r.Context()
+	if err := app.service.Login(ctx, payload.Email, payload.Password); err != nil {
 		app.internalServerErr(w, r, err)
 		return
 	}
-	if err := jsonResponse(w, http.StatusCreated, nil); err != nil {
+	if err := jsonResponse(w, http.StatusCreated, "Logged in"); err != nil {
 		app.internalServerErr(w, r, err)
 		return
 	}

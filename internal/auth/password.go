@@ -2,20 +2,14 @@ package auth
 
 import "golang.org/x/crypto/bcrypt"
 
-type Password struct {
-	Text *string
-	Hash []byte
-}
-
-func (p *Password) Set(password string) error {
+func Set(password string) ([]byte, error) {
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 	if err != nil {
-		return err
+		return hash, err
 	}
-	p.Text = &password
-	p.Hash = hash
-	return nil
+
+	return hash, nil
 }
-func (p *Password) ValidatePassword(EnteredPassword string, password Password) error {
-	return bcrypt.CompareHashAndPassword(password.Hash, []byte(EnteredPassword))
+func ValidatePassword(EnteredPassword string, password []byte) error {
+	return bcrypt.CompareHashAndPassword(password, []byte(EnteredPassword))
 }
