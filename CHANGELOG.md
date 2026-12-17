@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0 (2026-12-17)
+
+
+### Features
+
+* add Docker configuration for MongoDB and Mongo Express ([bc87b4f](https://github.com/adarshteli1/Auth-Service-API/commit/bc87b4fad0eafb0867bd9428030fe41d63a7d032))
+* adding audit,release-please ([4891d10](https://github.com/adarshteli1/Auth-Service-API/commit/4891d10961b21ae794996da60e8a0abc3d2441f7))
+* adding errors.go and json.go ([1b10102](https://github.com/adarshteli1/Auth-Service-API/commit/1b1010253a0a04ab5b0eb39ee2bdb7da410a64c4))
+* adding errors.go and json.go ([0778450](https://github.com/adarshteli1/Auth-Service-API/commit/07784509e51ccbfb53d40c8b4edba305f03ce71b))
+* adding go.mod and go.sum ([a9cb186](https://github.com/adarshteli1/Auth-Service-API/commit/a9cb18634498069813fb4dfd996bb887f30af755))
+* adding project architecture ([b3be18a](https://github.com/adarshteli1/Auth-Service-API/commit/b3be18aef3822c50658a9cc717c0fdf2445fcd6a))
+* FirstCommit ([f257a04](https://github.com/adarshteli1/Auth-Service-API/commit/f257a04a888ba976b90f1b33712c1c4a151b71b2))
+* initial project architecture ([171fe95](https://github.com/adarshteli1/Auth-Service-API/commit/171fe956251fe921ddeb9330b9526b8f116e41f1))
+* initial project architecture ([af36054](https://github.com/adarshteli1/Auth-Service-API/commit/af36054ecfe58c4a372564e57c50b6c5a32dc977))
