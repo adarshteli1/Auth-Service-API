@@ -2,7 +2,6 @@ package main
 
 import (
 	store "AUTHENTICATION_API/internal/storage"
-	"log"
 	"os"
 
 	"github.com/joho/godotenv"
@@ -14,9 +13,7 @@ const version = "0.0.1"
 func main() {
 
 	//Load the Env
-	if err := godotenv.Load(".env"); err != nil {
-		log.Fatal("Error Loading the .env")
-	}
+	_ = godotenv.Load()
 
 	//Logger
 	logger := zap.Must(zap.NewProduction()).Sugar()
@@ -32,7 +29,7 @@ func main() {
 	mongoURI := os.Getenv("mongo_uri")
 	db, err := store.Connect(mongoURI)
 	if err != nil {
-		logger.Fatal("Error Connecting to DB:", err)
+		logger.Info("Error Connecting to DB:", err)
 	}
 	logger.Info("Connected to Database")
 	mongostore := store.NewMongoD(db)
@@ -45,5 +42,5 @@ func main() {
 	}
 
 	mux := app.mount()
-	log.Fatal(app.run(mux))
+	logger.Fatal(app.run(mux))
 }

@@ -22,7 +22,7 @@ func (app *application) mount() http.Handler {
 	router := chi.NewRouter()
 
 	//Public Routes
-	router.Route("/user", func(r chi.Router) {
+	router.Route("/users", func(r chi.Router) {
 		r.Get("/verion", func(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(200)
 			w.Write([]byte(version))
