@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.1.0...v1.2.0) (2026-12-17)
+
+
+### Features
+
+* **auth:** implement user login with bcrypt password verification ([fbca1bb](https://github.com/adarshteli1/Auth-Service-API/commit/fbca1bb623b2ba1feab06f784db78dc487640062))
+
 ## [1.1.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.0.0...v1.1.0) (2026-12-17)
 
 
