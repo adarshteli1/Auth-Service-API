@@ -48,9 +48,16 @@ func (m *UserService) Signup(ctx context.Context, username, email, password stri
 
 	return nil
 }
-func (m *UserService) GetUsers() {}
+func (m *UserService) GetUsers(ctx context.Context) ([]models.UserModel, error) {
+
+	users, err := m.repository.GetUsers(ctx)
+	if err != nil {
+		return []models.UserModel{}, err
+	}
+	return users, nil
+}
 func (m *UserService) GetUserById(ctx context.Context, userId string) (models.UserModel, error) {
-	var user models.UserModel
+
 	user, err := m.repository.GetUserById(ctx, userId)
 	if err != nil {
 		return models.UserModel{}, err

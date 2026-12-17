@@ -50,9 +50,23 @@ func (u *UserRepository) Signup(ctx context.Context, user *models.UserModel) err
 	return nil
 }
 
-func (u *UserRepository) GetUsers(ctx context.Context, user *models.UserModel) error {
-	return nil
+func (u *UserRepository) GetUsers(ctx context.Context) ([]models.UserModel, error) {
 
+	var users []models.UserModel
+
+	ctx, cancel := context.WithTimeout(ctx, QueryTimeOutDuration)
+	defer cancel()
+
+	cursor, err := u.storage.Users().Find(ctx, bson.M{})
+	if err != nil {
+		return []models.UserModel{}, err
+	}
+	defer cursor.Close(ctx)
+
+	if err := cursor.All(ctx, &users); err != nil {
+		return []models.UserModel{}, err
+	}
+	return users, err
 }
 
 func (u *UserRepository) GetUserById(ctx context.Context, userId string) (models.UserModel, error) {

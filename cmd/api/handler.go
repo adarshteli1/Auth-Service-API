@@ -59,7 +59,16 @@ func (app *application) signupHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func (app *application) getUsersHandler(w http.ResponseWriter, r *http.Request) {
-
+	ctx := r.Context()
+	users, err := app.service.GetUsers(ctx)
+	if err != nil {
+		app.internalServerErr(w, r, err)
+		return
+	}
+	if err := jsonResponse(w, http.StatusOK, users); err != nil {
+		app.internalServerErr(w, r, err)
+		return
+	}
 }
 
 func (app *application) getUserByIdHandler(w http.ResponseWriter, r *http.Request) {
