@@ -43,7 +43,7 @@ func (app *application) signupHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	if err := app.service.Signup(ctx, payload.Username, payload.Email, payload.Password); err != nil {
 		switch {
-		case errors.Is(err, repository.DuplicateEmail):
+		case errors.Is(err, repository.ErrDuplicateEmail):
 			app.duplicateEmail(w, r, err)
 		default:
 			app.internalServerErr(w, r, err)

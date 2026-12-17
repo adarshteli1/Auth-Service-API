@@ -12,7 +12,7 @@ import (
 )
 
 var (
-	DuplicateEmail       = errors.New("Email already exists")
+	ErrDuplicateEmail    = errors.New("email already exists")
 	QueryTimeOutDuration = time.Second * 5
 )
 
@@ -41,7 +41,7 @@ func (u *UserRepository) Signup(ctx context.Context, user *models.UserModel) err
 		return err
 	}
 	if count > 0 {
-		return DuplicateEmail
+		return ErrDuplicateEmail
 	}
 	fmt.Println("Email:", user.Email)
 	fmt.Println("Existing users:", count)
