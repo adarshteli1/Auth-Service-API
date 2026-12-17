@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.4.0...v1.5.0) (2026-12-17)
+
+
+### Features
+
+* **auth:** implement JWT generation and validation ([d68649c](https://github.com/adarshteli1/Auth-Service-API/commit/d68649cc48af4631f85f5f025917e37b81f15de8))
+
 ## [1.4.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.3.0...v1.4.0) (2026-12-17)
 
 
