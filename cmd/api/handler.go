@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 
+	"github.com/go-chi/chi"
 	"github.com/go-playground/validator/v10"
 )
 
@@ -62,5 +63,17 @@ func (app *application) getUsersHandler(w http.ResponseWriter, r *http.Request) 
 }
 
 func (app *application) getUserByIdHandler(w http.ResponseWriter, r *http.Request) {
+	id := chi.URLParam(r, "id")
+
+	ctx := r.Context()
+	user, err := app.service.GetUserById(ctx, id)
+	if err != nil {
+		app.notfound(w, r, err)
+		return
+	}
+	if err := jsonResponse(w, http.StatusFound, user); err != nil {
+		app.internalServerErr(w, r, err)
+		return
+	}
 
 }

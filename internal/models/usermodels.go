@@ -9,7 +9,7 @@ import (
 type UserModel struct {
 	ID        primitive.ObjectID `json:"id" bson:"_id,omitempty"`
 	Username  string             `json:"username" bson:"username" validate:"email,required"`
-	Password  []byte             `json:"password" bson:"password"`
+	Password  []byte             `json:"-" bson:"password"`
 	Email     string             `json:"email" bson:"email"`
 	CreatedAt time.Time          `json:"created_at" bson:"created_at"`
 }

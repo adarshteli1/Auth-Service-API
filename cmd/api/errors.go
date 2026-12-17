@@ -15,3 +15,8 @@ func (app *application) duplicateEmail(w http.ResponseWriter, r *http.Request, e
 	app.logger.Errorw("email already exists", "method", r.Method, "path", r.URL.Path, "err", err.Error())
 	jsonResponse(w, http.StatusConflict, "user already exists")
 }
+
+func (app *application) notfound(w http.ResponseWriter, r *http.Request, err error) {
+	app.logger.Errorw("not found", "method", r.Method, "path", r.URL.Path, "err", err.Error())
+	jsonResponse(w, http.StatusNotFound, "not found")
+}

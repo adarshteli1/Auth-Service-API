@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
 var (
@@ -24,10 +25,6 @@ func NewUserRepository(userRepository *storage.MongoStore) UserRepository {
 	return UserRepository{
 		storage: userRepository,
 	}
-}
-
-func (u *UserRepository) Login(ctx context.Context, user *models.UserModel) error {
-	return nil
 }
 
 func (u *UserRepository) Signup(ctx context.Context, user *models.UserModel) error {
@@ -58,16 +55,35 @@ func (u *UserRepository) GetUsers(ctx context.Context, user *models.UserModel) e
 
 }
 
-func (u *UserRepository) GetUserById(ctx context.Context, user *models.UserModel) error {
-	return nil
+func (u *UserRepository) GetUserById(ctx context.Context, userId string) (models.UserModel, error) {
 
+	var user models.UserModel
+
+	ctx, cancel := context.WithTimeout(ctx, QueryTimeOutDuration)
+	defer cancel()
+
+	id, err := primitive.ObjectIDFromHex(userId)
+	if err != nil {
+		return models.UserModel{}, err
+	}
+
+	filter := bson.M{"_id": id}
+
+	if err := u.storage.Users().FindOne(ctx, filter).Decode(&user); err != nil {
+		return models.UserModel{}, err
+	}
+	return user, nil
 }
 
 func (u *UserRepository) GetUserByEmail(ctx context.Context, email string) (models.UserModel, error) {
+
 	var user models.UserModel
-	filter := bson.M{"email": email}
+
 	ctx, cancel := context.WithTimeout(ctx, QueryTimeOutDuration)
 	defer cancel()
+
+	filter := bson.M{"email": email}
+
 	if err := u.storage.Users().FindOne(ctx, filter).Decode(&user); err != nil {
 		return user, err
 	}
