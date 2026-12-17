@@ -25,6 +25,7 @@ func (app *application) mount() http.Handler {
 	router.Route("/user", func(r chi.Router) {
 		r.Get("/verion", func(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(200)
+			w.Write([]byte(version))
 		})
 		r.Post("/login", app.loginHandler)
 		r.Post("/signup", app.signupHandler)
