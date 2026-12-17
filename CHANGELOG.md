@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+
+### Features
+
+* **user:** add get user by ID endpoint ([3df1616](https://github.com/adarshteli1/Auth-Service-API/commit/3df1616d2098967c68e89084dcf7a3bb95c31dce))
+
 ## [1.2.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.1.0...v1.2.0) (2026-12-17)
 
 
