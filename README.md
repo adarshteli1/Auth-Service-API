@@ -222,7 +222,3 @@ The API was tested using **Postman**.
 # 👨‍💻 Author
 
 **Adarsh Teli**
-
-Backend Engineering Portfolio Project
-
-Built as part of a hands-on Golang Backend Engineering journey.
