@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.5.0...v1.6.0) (2026-12-18)
+
+
+### Features
+
+* **auth:** implement role-based access control middleware ([6e31402](https://github.com/adarshteli1/Auth-Service-API/commit/6e314027b5a9175b4b85c557e9543528cab41a3c))
+* **auth:** improve JWT authentication and RBAC ([c98091a](https://github.com/adarshteli1/Auth-Service-API/commit/c98091a2c82dbe3258affdef5f15366c86e0bc06))
+* **auth:** improve JWT authentication and RBAC ([1e82181](https://github.com/adarshteli1/Auth-Service-API/commit/1e82181136f3ae84e1cc3128a4be5e294c879e79))
+
 ## [1.5.0](https://github.com/adarshteli1/Auth-Service-API/compare/v1.4.0...v1.5.0) (2026-12-17)
 
 
