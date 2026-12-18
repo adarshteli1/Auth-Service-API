@@ -21,6 +21,7 @@ func NewUserService(userRepository repository.UserRepository, authenticator auth
 }
 
 func (m *UserService) Login(ctx context.Context, Email, password string) (string, error) {
+
 	user, err := m.repository.GetUserByEmail(ctx, Email)
 	if err != nil {
 		return "", err
@@ -28,11 +29,19 @@ func (m *UserService) Login(ctx context.Context, Email, password string) (string
 	if err := m.auth.ValidatePassword(password, user.Password); err != nil {
 		return "", err
 	}
-	token, err := m.auth.GenerateToken(user)
+	accesstoken, err := m.auth.GenerateAccessToken(user)
 	if err != nil {
 		return "", err
 	}
-	return token, nil
+	refrestoken, err := m.auth.GenerateRefreshToken(user)
+	if err != nil {
+		return "", err
+	}
+
+	if err := m.repository.UpdateRefreshToken(ctx, user, refrestoken); err != nil {
+		return "", err
+	}
+	return accesstoken, nil
 }
 
 func (m *UserService) Signup(ctx context.Context, username, email, password string) (string, error) {
@@ -46,18 +55,22 @@ func (m *UserService) Signup(ctx context.Context, username, email, password stri
 		Email:     email,
 		Password:  hashedPass,
 		CreatedAt: time.Now().UTC(),
-		UserRole:  "admin",
+		UserRole:  "user",
 	}
 
 	if err := m.repository.Signup(ctx, &user); err != nil {
 		return "", err
 	}
-	token, err := m.auth.GenerateToken(user)
+	accesstoken, err := m.auth.GenerateAccessToken(user)
 	if err != nil {
 		return "", err
 	}
-
-	return token, nil
+	refrestoken, err := m.auth.GenerateRefreshToken(user)
+	if err != nil {
+		return "", err
+	}
+	user.RefreshToken = refrestoken
+	return accesstoken, nil
 }
 func (m *UserService) GetUsers(ctx context.Context) ([]models.UserModel, error) {
 

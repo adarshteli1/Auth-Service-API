@@ -29,7 +29,7 @@ func (app *application) mount() http.Handler {
 
 	//Public Routes
 	router.Route("/users", func(r chi.Router) {
-		r.Get("/verion", func(w http.ResponseWriter, r *http.Request) {
+		r.Get("/version", func(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(200)
 			w.Write([]byte(version))
 		})

@@ -24,3 +24,9 @@ func (app *application) unauthorized(w http.ResponseWriter, r *http.Request, err
 	app.logger.Errorw("unauthorized", "method", r.Method, "path", r.URL.Path, "err", err.Error())
 	jsonResponse(w, http.StatusUnauthorized, "unauthorized")
 }
+
+func (app *application) forbiddenError(w http.ResponseWriter, r *http.Request, err error) {
+	app.logger.Warnw("Forbidden", "method", r.Method, "path", r.URL.Path, "error", err.Error())
+
+	jsonResponse(w, http.StatusForbidden, "Forbidden")
+}

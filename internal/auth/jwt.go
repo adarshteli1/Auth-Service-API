@@ -7,12 +7,30 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-func (a *Authenticator) GenerateToken(user models.UserModel) (string, error) {
+func (a *Authenticator) GenerateAccessToken(user models.UserModel) (string, error) {
 	claims := jwt.MapClaims{
-		"sub": user.ID.Hex(),
-		"exp": time.Now().Add(time.Hour * 24).Unix(),
-		"iat": time.Now().Unix(),
-		"iss": "authentication-api",
+		"sub":        user.ID.Hex(),
+		"exp":        time.Now().Add(time.Minute * 15).Unix(),
+		"iat":        time.Now().Unix(),
+		"iss":        "authentication-api",
+		"token_type": "access",
+	}
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, &claims)
+
+	SignedToken, err := token.SignedString([]byte(a.Secret))
+	if err != nil {
+		return "", err
+	}
+	return SignedToken, nil
+}
+
+func (a *Authenticator) GenerateRefreshToken(user models.UserModel) (string, error) {
+	claims := jwt.MapClaims{
+		"sub":        user.ID.Hex(),
+		"exp":        time.Now().Add(time.Hour * 24).Unix(),
+		"iat":        time.Now().Unix(),
+		"iss":        "authentication-api",
+		"token_type": "refresh",
 	}
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, &claims)
 

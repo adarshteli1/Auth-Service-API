@@ -22,6 +22,10 @@ func (app *application) loginHandler(w http.ResponseWriter, r *http.Request) {
 		app.badrequestErr(w, r, err)
 		return
 	}
+	if err := validate.Struct(&payload); err != nil {
+		app.badrequestErr(w, r, err)
+		return
+	}
 	ctx := r.Context()
 	token, err := app.service.Login(ctx, payload.Email, payload.Password)
 	if err != nil {
@@ -76,7 +80,7 @@ func (app *application) getUsersHandler(w http.ResponseWriter, r *http.Request) 
 		app.internalServerErr(w, r, err)
 		return
 	}
-	if err := jsonResponse(w, http.StatusFound, users); err != nil {
+	if err := jsonResponse(w, http.StatusOK, users); err != nil {
 		app.internalServerErr(w, r, err)
 		return
 	}
@@ -85,7 +89,7 @@ func (app *application) getUsersHandler(w http.ResponseWriter, r *http.Request) 
 func (app *application) getUserByIdHandler(w http.ResponseWriter, r *http.Request) {
 
 	user, _ := r.Context().Value(userCtx).(models.UserModel)
-	if err := jsonResponse(w, http.StatusFound, user); err != nil {
+	if err := jsonResponse(w, http.StatusOK, user); err != nil {
 		app.internalServerErr(w, r, err)
 		return
 	}

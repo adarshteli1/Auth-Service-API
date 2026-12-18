@@ -4,9 +4,12 @@ import (
 	"AUTHENTICATION_API/internal/auth"
 	"AUTHENTICATION_API/internal/models"
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"strings"
+
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 func (app *application) AuthMiddleware(next http.Handler) http.Handler {
@@ -36,6 +39,11 @@ func (app *application) AuthMiddleware(next http.Handler) http.Handler {
 
 		user, err := app.GetUser(ctx, userId)
 		if err != nil {
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				app.notfound(w, r, err)
+				return
+			}
+
 			app.internalServerErr(w, r, err)
 			return
 		}
@@ -61,7 +69,7 @@ func (app *application) AdminCheck(next http.Handler) http.Handler {
 			return
 		}
 		if user.UserRole != "admin" {
-			app.unauthorized(w, r, fmt.Errorf("user is not an admin"))
+			app.forbiddenError(w, r, fmt.Errorf("user is not an admin"))
 			return
 		}
 		next.ServeHTTP(w, r)

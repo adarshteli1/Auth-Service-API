@@ -100,3 +100,21 @@ func (u *UserRepository) GetUserByEmail(ctx context.Context, email string) (mode
 	}
 	return user, nil
 }
+func (u *UserRepository) UpdateRefreshToken(ctx context.Context, user models.UserModel, refreshToken string) error {
+	ctx, cancel := context.WithTimeout(ctx, QueryTimeOutDuration)
+	defer cancel()
+
+	filter := bson.M{"_id": user.ID}
+	update := bson.M{
+		"$set": bson.M{
+			"refresh_token": refreshToken,
+		},
+	}
+
+	_, err := u.storage.Users().UpdateOne(ctx, filter, update)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
