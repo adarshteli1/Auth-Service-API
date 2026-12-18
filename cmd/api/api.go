@@ -39,7 +39,8 @@ func (app *application) mount() http.Handler {
 
 	//Protected Routes
 	router.Route("/admin", func(r chi.Router) {
-		r.Get("/users", app.getUsersHandler)
+		r.Use(app.AuthMiddleware)
+		r.With(app.AdminCheck).Get("/users", app.getUsersHandler)
 		r.Get("/user/{id}", app.getUserByIdHandler)
 	})
 	return router

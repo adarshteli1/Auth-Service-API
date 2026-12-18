@@ -46,6 +46,7 @@ func (m *UserService) Signup(ctx context.Context, username, email, password stri
 		Email:     email,
 		Password:  hashedPass,
 		CreatedAt: time.Now().UTC(),
+		UserRole:  "admin",
 	}
 
 	if err := m.repository.Signup(ctx, &user); err != nil {

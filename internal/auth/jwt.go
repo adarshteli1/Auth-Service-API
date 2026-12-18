@@ -23,15 +23,15 @@ func (a *Authenticator) GenerateToken(user models.UserModel) (string, error) {
 	return SignedToken, nil
 }
 
-func (a *Authenticator) ValidateToken(tokenstring string) error {
+func (a *Authenticator) ValidateToken(tokenstring string) (*jwt.Token, error) {
 	token, err := jwt.Parse(tokenstring, func(t *jwt.Token) (any, error) {
 		return []byte(a.Secret), nil
 	})
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if !token.Valid {
-		return ErrInvalidToken
+		return nil, ErrInvalidToken
 	}
-	return nil
+	return token, nil
 }

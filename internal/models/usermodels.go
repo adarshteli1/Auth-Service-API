@@ -11,6 +11,7 @@ type UserModel struct {
 	Username  string             `json:"username" bson:"username" validate:"email,required"`
 	Password  []byte             `json:"-" bson:"password"`
 	Email     string             `json:"email" bson:"email"`
+	UserRole  string             `json:"role"`
 	CreatedAt time.Time          `json:"created_at" bson:"created_at"`
 }
 
